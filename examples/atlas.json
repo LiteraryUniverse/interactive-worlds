@@ -1,0 +1,10 @@
+{
+  "version": 1,
+  "universe": "aaaaaaaaaaaaaaaaa",
+  "title": "The harbour",
+  "languages": ["en", "cs"],
+  "places": [
+    { "id": "city", "name": "Port" },
+    { "id": "dock", "name": "Dock", "in": "city", "entries": ["ship"] }
+  ]
+}
