@@ -68,6 +68,7 @@ export function startVisit(
   const visit = crypto.randomUUID()
   let state: 'loading' | 'waiting' | 'ready' | 'closed' = 'loading'
   let playback = false
+  let requestedPause = false
 
   function dispose() {
     if (state === 'closed') return
@@ -100,6 +101,7 @@ export function startVisit(
       clearTimeout(timeout)
       state = 'ready'
       playback = message.playback
+      if (requestedPause) setPaused(true)
       open(first)
     } else if (state === 'ready') {
       if (message.type === 'close') {
@@ -115,6 +117,15 @@ export function startVisit(
     }
   }
 
+  function setPaused(paused: boolean) {
+    requestedPause = paused
+    if (state === 'ready' && playback && frame.contentWindow) {
+      send(frame.contentWindow, origin, visit, {
+        type: paused ? 'pause' : 'resume',
+      })
+    }
+  }
+
   frame.referrerPolicy = 'no-referrer'
   frame.sandbox.value = 'allow-scripts allow-same-origin'
   frame.allow = "camera 'none'; microphone 'none'; geolocation 'none'"
@@ -124,13 +135,7 @@ export function startVisit(
   frame.src = src
   return {
     open,
-    setPaused(paused: boolean) {
-      if (state === 'ready' && playback && frame.contentWindow) {
-        send(frame.contentWindow, origin, visit, {
-          type: paused ? 'pause' : 'resume',
-        })
-      }
-    },
+    setPaused,
     dispose,
   }
 }

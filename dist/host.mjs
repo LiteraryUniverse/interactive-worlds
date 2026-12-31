@@ -87,6 +87,7 @@ function startVisit(frame, world, approvedOrigins, initial, handlers) {
   const visit = crypto.randomUUID();
   let state = "loading";
   let playback = false;
+  let requestedPause = false;
   function dispose() {
     if (state === "closed") return;
     state = "closed";
@@ -117,6 +118,7 @@ function startVisit(frame, world, approvedOrigins, initial, handlers) {
       clearTimeout(timeout);
       state = "ready";
       playback = message.playback;
+      if (requestedPause) setPaused(true);
       open(first);
     } else if (state === "ready") {
       if (message.type === "close") {
@@ -128,6 +130,14 @@ function startVisit(frame, world, approvedOrigins, initial, handlers) {
       }
     }
   }
+  function setPaused(paused) {
+    requestedPause = paused;
+    if (state === "ready" && playback && frame.contentWindow) {
+      send(frame.contentWindow, origin, visit, {
+        type: paused ? "pause" : "resume"
+      });
+    }
+  }
   frame.referrerPolicy = "no-referrer";
   frame.sandbox.value = "allow-scripts allow-same-origin";
   frame.allow = "camera 'none'; microphone 'none'; geolocation 'none'";
@@ -137,13 +147,7 @@ function startVisit(frame, world, approvedOrigins, initial, handlers) {
   frame.src = src;
   return {
     open,
-    setPaused(paused) {
-      if (state === "ready" && playback && frame.contentWindow) {
-        send(frame.contentWindow, origin, visit, {
-          type: paused ? "pause" : "resume"
-        });
-      }
-    },
+    setPaused,
     dispose
   };
 }

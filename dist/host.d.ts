@@ -15,7 +15,7 @@ type VisitHandlers = {
 /** Call after explicit user activation, with a fresh detached iframe. */
 export declare function startVisit(frame: HTMLIFrameElement, world: World, approvedOrigins: ReadonlySet<string>, initial: Destination, handlers: VisitHandlers): {
     open: (destination: Destination) => boolean;
-    setPaused(paused: boolean): void;
+    setPaused: (paused: boolean) => void;
     dispose: () => void;
 };
 export {};

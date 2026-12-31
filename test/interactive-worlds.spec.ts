@@ -212,3 +212,28 @@ test('hash viewer attaches after loading, suppresses echoes and omits hidden ent
       ['entry', { place: 'dock', entry: 'ship' }],
     ])
 })
+
+for (const changes of [[true], [true, false], [false, true]]) {
+  test(`playback follows the last pre-load request ${changes.join(',')}`, async ({
+    page,
+  }) => {
+    await page.route('**/*', (route) =>
+      route.fulfill({
+        contentType: 'text/html',
+        body: route.request().url().includes('reader.example') ? host : guest,
+      }),
+    )
+    await page.goto('https://reader.example/')
+    await page.evaluate(
+      `launch(); ${changes.map((paused) => `visit.setPaused(${paused});`).join('')}`,
+    )
+    const expected = changes.at(-1)
+      ? [true, { place: 'dock' }]
+      : [{ place: 'dock' }]
+    await expect
+      .poll(() => page.frames()[1]?.evaluate('window.received'), {
+        timeout: 2000,
+      })
+      .toEqual(expected)
+  })
+}
