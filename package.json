@@ -1,6 +1,6 @@
 {
   "name": "@literary-universe/interactive-worlds",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Browser bridge and public atlas directory for Literary Universe interactive worlds",
   "type": "module",
   "repository": "github:LiteraryUniverse/interactive-worlds",
@@ -11,15 +11,18 @@
   "exports": {
     "./creator": {
       "types": "./dist/creator.d.ts",
-      "import": "./dist/creator.mjs"
+      "import": "./dist/creator.mjs",
+      "default": "./dist/creator.mjs"
     },
     "./host": {
       "types": "./dist/host.d.ts",
-      "import": "./dist/host.mjs"
+      "import": "./dist/host.mjs",
+      "default": "./dist/host.mjs"
     },
     "./manifest": {
       "types": "./dist/manifest.d.ts",
-      "import": "./dist/manifest.mjs"
+      "import": "./dist/manifest.mjs",
+      "default": "./dist/manifest.mjs"
     },
     "./atlas.schema.json": "./dist/atlas.schema.json"
   },

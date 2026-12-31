@@ -17,7 +17,7 @@ For TypeScript or a bundler, install the GitHub version and import
 `/manifest` module needs the optional peer dependency `zod@^4.6.7`.
 
 ```sh
-npm install github:LiteraryUniverse/interactive-worlds#v0.1.1
+npm install github:LiteraryUniverse/interactive-worlds#v0.1.2
 ```
 
 To build from source, use Node 22.23 or later in a clone of this repository.

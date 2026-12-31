@@ -149,3 +149,13 @@ it('scopes both directions to a published experience and currently visible targe
   expect(restricted.targetsFor(ship)).toEqual([entry])
   expect(readerLinks('tour', manifest, published, []).routes).toEqual([])
 })
+
+it('resolves the package from Node servers that load modules with require', async () => {
+  const { createRequire } = await import('node:module')
+  const load = createRequire(import.meta.url)
+  const { readManifest } = load('@literary-universe/interactive-worlds/manifest')
+  const { prepareWorld } = load('@literary-universe/interactive-worlds/host')
+  const directory = readManifest(json, universe)
+  expect(directory.places[1].id).toBe(dock.place)
+  expect(prepareWorld(base, [ship]).link(ship)).toBe(`${base}#dock/ship`)
+})
